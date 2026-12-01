@@ -6,6 +6,7 @@
 |---|---|---|
 | `vn-tax-desk` | Diem Chu | Thành viên 2 hoặc 3 (khi tham gia) |
 | `vn-legal-desk` | Diem Chu | Thành viên 2 hoặc 3 (khi tham gia) |
+| `vn-research-desk` (market insight + News Radar) | Diem Chu | Thành viên 2 hoặc 3 (khi tham gia) |
 | Kho (quyền Admin, phát hành) | Diem Chu | – |
 
 Giai đoạn đầu (từ 01/12/2026), Diem Chu xây dựng trước, 2 thành viên còn lại đóng góp dần. Mọi thành viên đều được đề nghị sửa ở mọi desk. Khi một thành viên đã đóng góp đều, nhóm có thể chuyển vai trò phụ trách một desk cho người đó.
@@ -27,10 +28,11 @@ Giai đoạn đầu (từ 01/12/2026), Diem Chu xây dựng trước, 2 thành v
 
 ## 4. Bảo mật và dữ liệu
 
-- Repo chỉ chứa **kiến thức công khai**: danh mục văn bản, trích dẫn ngắn, cách làm việc chung, mẫu trống.
-- **Không bao giờ có:** dữ liệu khách hàng, dữ liệu cá nhân, số tiền của hợp đồng thật, phương pháp riêng, gói dịch vụ hay bảng giá của từng người.
-- Dữ liệu riêng của mỗi người nằm trên máy người đó, ngoài repo này.
+- Đây là repo **riêng của core team, không public**. Repo được chứa: kiến thức pháp lý và thị trường, phương pháp nội bộ, mã nguồn công cụ (News Radar), mẫu trống.
+- **Không bao giờ có:** dữ liệu khách hàng thật hoặc danh sách lead có tên, dữ liệu cá nhân, số tiền hợp đồng thật, khóa API, mật khẩu, file PDF hay Word của văn bản.
+- Dữ liệu riêng và dữ liệu do radar tạo ra (`tools/news-radar/data/`) nằm trên máy từng người, ngoài repo.
 - Tìm kiếm trên web chỉ dùng từ khóa chung, không đưa tên khách vào.
+- Không đưa repo ra public, và không mời thêm người ngoài core team, khi cả 3 người chưa đồng ý.
 
 ## 5. Sở hữu và trách nhiệm (cần 3 người thống nhất)
 
