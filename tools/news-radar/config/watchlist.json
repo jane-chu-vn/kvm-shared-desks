@@ -1,0 +1,259 @@
+{
+  "_note": "SAMPLE decision watchlist and alert thresholds written by Claude on 2026-10-19. Jane: edit the thresholds and the 'decision' lines to match your real decisions. Windows count observations (trading days for daily series).",
+  "triggers": [
+    {
+      "id": "fed_target_change",
+      "series": "FED_TARGET",
+      "rule": "any_change",
+      "window": 10,
+      "severity": "critical",
+      "title": "The Fed changed its policy rate",
+      "decision": "Deposit vs bond vs gold allocation; cost of USD loans; fundraising climate",
+      "desks": [
+        "Innohype",
+        "Portfolio"
+      ],
+      "would_change": "A reversal at the next meeting or a clear signal in the minutes"
+    },
+    {
+      "id": "us10y_move",
+      "series": "UST10Y",
+      "rule": "change_abs",
+      "window": 5,
+      "threshold": 0.2,
+      "severity": "warning",
+      "title": "US 10-year yield moved sharply this week",
+      "decision": "Bond purchases and long-term borrowing costs",
+      "desks": [
+        "Portfolio"
+      ],
+      "would_change": "The move reverses within a week (noise rather than trend)"
+    },
+    {
+      "id": "curve_flip",
+      "series": "CURVE_10Y2Y",
+      "rule": "sign_change",
+      "window": 5,
+      "severity": "serious",
+      "title": "US yield curve flipped sign",
+      "decision": "Recession risk view; timing of new investments",
+      "desks": [
+        "Innohype"
+      ],
+      "would_change": "The curve flips back and stays for a month"
+    },
+    {
+      "id": "hy_spread_jump",
+      "series": "BAMLH0A0HYM2",
+      "rule": "change_abs",
+      "window": 20,
+      "threshold": 0.5,
+      "severity": "serious",
+      "title": "Credit stress: high-yield spreads widened",
+      "decision": "Exposure to risky borrowers; refinancing plans of portfolio companies",
+      "desks": [
+        "Portfolio"
+      ],
+      "would_change": "Spreads narrow back and bank funding stays calm"
+    },
+    {
+      "id": "vix_high",
+      "series": "VIX",
+      "rule": "level_above",
+      "threshold": 25,
+      "severity": "warning",
+      "title": "Market fear is elevated (VIX above 25)",
+      "decision": "Avoid forced selling; prepare a buy list",
+      "desks": [
+        "Innohype"
+      ],
+      "would_change": "VIX falls back below 20"
+    },
+    {
+      "id": "vix_panic",
+      "series": "VIX",
+      "rule": "level_above",
+      "threshold": 35,
+      "severity": "critical",
+      "title": "Market panic level (VIX above 35)",
+      "decision": "Liquidity check for family and companies",
+      "desks": [
+        "Portfolio"
+      ],
+      "would_change": "VIX falls back below 25"
+    },
+    {
+      "id": "brent_move",
+      "series": "BRENT",
+      "rule": "change_pct",
+      "window": 5,
+      "threshold": 5,
+      "severity": "warning",
+      "title": "Oil price moved more than 5% in a week",
+      "decision": "Inflation outlook; fuel and transport costs of portfolio companies",
+      "desks": [
+        "Portfolio",
+        "Innohype"
+      ],
+      "would_change": "Inventory data or OPEC output contradicts the move"
+    },
+    {
+      "id": "gas_move",
+      "series": "HENRYHUB",
+      "rule": "change_pct",
+      "window": 5,
+      "threshold": 10,
+      "severity": "warning",
+      "title": "US natural gas price moved more than 10% in a week",
+      "decision": "Energy-input costs; LNG-linked power prices in Asia",
+      "desks": [
+        "Portfolio",
+        "Innohype"
+      ],
+      "would_change": "Storage data contradicts the move"
+    },
+    {
+      "id": "dollar_move",
+      "series": "DTWEXBGS",
+      "rule": "change_pct",
+      "window": 20,
+      "threshold": 2,
+      "severity": "warning",
+      "title": "US dollar moved more than 2% in a month",
+      "decision": "USD/VND exposure; timing of USD payments and receipts",
+      "desks": [
+        "Portfolio"
+      ],
+      "would_change": "The move reverses; State Bank of Vietnam intervenes"
+    },
+    {
+      "id": "cpi_high",
+      "series": "CPI_YOY",
+      "rule": "level_above",
+      "threshold": 3.0,
+      "severity": "warning",
+      "title": "US inflation above 3%",
+      "decision": "Fed path assumptions; real return on deposits",
+      "desks": [
+        "Innohype"
+      ],
+      "would_change": "Two months of falling core inflation"
+    }
+  ],
+  "keywords": {
+    "en": {
+      "high": {
+        "FOMC": "Fed policy",
+        "federal funds": "Fed policy",
+        "monetary policy": "monetary policy",
+        "interest rate": "interest rates",
+        "interest rates": "interest rates",
+        "policy rate": "interest rates",
+        "discount rate": "interest rates",
+        "sanction": "sanctions",
+        "sanctions": "sanctions",
+        "tariff": "trade",
+        "tariffs": "trade",
+        "export control": "trade",
+        "export controls": "trade",
+        "emergency": "emergency",
+        "liquidity": "liquidity",
+        "stress test": "banking",
+        "inflation": "inflation",
+        "OPEC": "oil",
+        "LNG": "gas",
+        "COP31": "climate finance",
+        "climate finance": "climate finance",
+        "CBAM": "CBAM",
+        "carbon border": "CBAM"
+      },
+      "medium": {
+        "bank": "banking",
+        "banks": "banking",
+        "capital": "banking",
+        "regulation": "regulation",
+        "rule": "regulation",
+        "oil": "oil",
+        "gas": "gas",
+        "electricity": "power",
+        "coal": "coal",
+        "solar": "energy transition",
+        "climate": "climate",
+        "bond": "bonds",
+        "bonds": "bonds",
+        "yield": "bonds",
+        "dollar": "currency",
+        "exchange rate": "currency",
+        "minutes": "Fed policy",
+        "Lagarde": "ECB",
+        "Powell": "Fed policy",
+        "anti-dumping": "trade defence",
+        "Scope 3": "supply-chain emissions",
+        "carbon market": "carbon market"
+      },
+      "noise": [
+        "enforcement action",
+        "termination of enforcement"
+      ]
+    },
+    "vi": {
+      "high": {
+        "lãi suất": "interest rates",
+        "tỷ giá": "exchange rate",
+        "Ngân hàng Nhà nước": "central bank",
+        "Thống đốc": "central bank",
+        "nghị định": "new regulation",
+        "thông tư": "new regulation",
+        "dự thảo": "draft regulation",
+        "luật": "law",
+        "thuế": "tax",
+        "trái phiếu": "bonds",
+        "lạm phát": "inflation",
+        "giá xăng": "fuel price",
+        "giá điện": "power price",
+        "FDI": "foreign investment",
+        "vốn đầu tư nước ngoài": "foreign investment",
+        "COP31": "climate finance",
+        "khí hậu": "climate",
+        "chuyển đổi năng lượng": "energy transition",
+        "tín dụng": "credit",
+        "nợ xấu": "bad loans",
+        "CBAM": "CBAM",
+        "thị trường carbon": "carbon market",
+        "phòng vệ thương mại": "trade defence",
+        "chống bán phá giá": "trade defence",
+        "hỗ trợ lãi suất 2%": "green capital",
+        "46/2026/QĐ-TTg": "green capital",
+        "21/2025/QĐ-TTg": "green capital",
+        "phân loại xanh": "green capital",
+        "quỹ tài chính nhà nước ngoài ngân sách": "green capital",
+        "tín dụng xanh": "green capital",
+        "trái phiếu xanh": "green capital"
+      },
+      "medium": {
+        "ngân hàng": "banking",
+        "bất động sản": "property",
+        "xuất khẩu": "exports",
+        "nhập khẩu": "imports",
+        "chứng khoán": "stocks",
+        "VN-Index": "stocks",
+        "vàng": "gold",
+        "dầu": "oil",
+        "khí đốt": "gas",
+        "LNG": "gas",
+        "điện lực": "power",
+        "nguồn điện": "power",
+        "năng lượng": "energy",
+        "Mỹ": "United States",
+        "Trung Quốc": "China",
+        "Fed": "Fed policy",
+        "USD": "currency",
+        "đầu tư công": "public investment",
+        "khí nhà kính": "emissions",
+        "phát thải": "emissions",
+        "EVFTA": "EU trade"
+      },
+      "noise": []
+    }
+  }
+}

@@ -1,0 +1,3 @@
+# Generated reports, evidence snapshots, feedback and logs stay local
+data/
+__pycache__/
