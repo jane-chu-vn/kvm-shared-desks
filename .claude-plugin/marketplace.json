@@ -1,0 +1,12 @@
+{
+  "name": "kvm-shared-desks",
+  "owner": { "name": "Diem Chu" },
+  "metadata": { "description": "Shared Vietnamese tax and legal research desks for a private 3-person group" },
+  "plugins": [
+    {
+      "name": "vn-desks",
+      "source": "./plugins/vn-desks",
+      "description": "VN Tax Desk + VN Legal Desk (shared registers, penalty register, researcher subagents)"
+    }
+  ]
+}
