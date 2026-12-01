@@ -1,0 +1,9 @@
+# Nothing private ever goes into this repo
+private/
+*.pdf
+*.PDF
+*.docx
+*.xlsx
+.DS_Store
+.~*
+~$*
